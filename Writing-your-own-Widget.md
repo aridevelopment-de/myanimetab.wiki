@@ -102,3 +102,62 @@ and if you take a look at the settings page, you actually see an entry for the c
 Great, you have successfully registered an example component! Now, lets move on to the actual logic of our component.
 
 ## The component's logic
+
+(More explanation needed)
+
+Just use react as you would always use it:
+
+```tsx
+import styles from './counter.module.css'
+
+const Counter = (props: { blur: boolean; id: string }) => {
+    const [count, setCount] = useState(0);
+
+    return (
+        <div className={styles.container}>
+            <p>Count: {count}</p>
+            <button onClick={() => setCount(count + 1)}>+</button>
+        </div>
+    )
+}
+```
+
+and to have a little styling:
+
+```css
+.container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 10px;
+    color: var(--mantine-color-dark-0);
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+}
+
+.container p {
+    margin: 0;
+}
+```
+
+### Storing and retrieving our value
+
+MyAnimeTab does provide some functions to interact with the indexeddb. One of those is the `useSetting` hook. You provide it a widget id and a field and it will update automatically whenver that value gets changed. For example:
+
+```tsx
+import { useSetting } from "../../../utils/eventhooks";
+
+const Counter = (props: { blur: boolean; id: string }) => {
+    const [count, setCount] = useSetting(props.id, "value");
+
+    return (
+        <div className={styles.container}>
+            <p>Count: {count}</p>
+            <button onClick={() => setCount(parseInt(count) + 1)}>+</button>
+        </div>
+    )
+}
+```
+
+MyAnimeTab still lacks a bit of proper functionality and thus the initial value has to be inserted into the settings page manually. In future updates, MyAnimeTab will support default values in inputs as well. Also, the count is currently stored as a string because we defined a normal input and not a NumberInput.
+
